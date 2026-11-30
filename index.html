@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="AI for Self. AI for Business. An interactive Dhandha School Cohort 2 keynote.">
+<title>AI for Self. AI for Business. — Dhandha School · v3</title>
+<style>
+:root{--paper:#FAF8F4;--ink:#141413;--green:#0D6B4A;--soft:#DFE8DD;--line:#D5D3CA;--muted:#67685E;--lime:#D5E89B;--rust:#A64F37;--serif:Georgia,'Times New Roman',serif;--sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button{color:inherit}button:disabled{cursor:default;opacity:.3}button,a,input,textarea,select,[contenteditable]{outline-offset:5px} :focus-visible{outline:2px solid var(--green)}button{border-radius:0}a{color:inherit}button{background:none;border:none}input,textarea{color:inherit;min-width:0}button:hover:not(:disabled){filter:brightness(.9)}::selection{background:var(--lime);color:var(--ink)}[hidden]{display:none!important}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.serif{font-family:var(--serif);font-weight:400}.accent{color:var(--green)}.muted{color:var(--muted)}.small{font-size:14px;line-height:1.45}.caption{font-size:13px;line-height:1.5;color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 20px}.lede{font-size:clamp(18px,1.8vw,25px);line-height:1.45;max-width:760px;margin:20px 0 0;color:var(--muted)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.04}h2{font-size:clamp(40px,4.6vw,68px)}h3{font-size:22px;line-height:1.2;font-weight:500}em{font-weight:400}.mega{font-size:clamp(74px,9.8vw,148px);line-height:.98;letter-spacing:-.055em}.giant{font-size:clamp(78px,11.8vw,174px);line-height:1}.rule{border-top:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:18px}.wrap{flex-wrap:wrap}.spaced{margin-top:26px}.tiny-gap{gap:8px}.button{padding:10px 15px;border:1px solid var(--line);font-size:14px;min-height:40px;background:var(--paper)}.button.primary{background:var(--green);border-color:var(--green);color:var(--paper)}.text-button{padding:8px 0;border-bottom:1px solid currentColor;font-size:14px}.tabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid var(--line);width:fit-content}.tabs button{padding:12px 18px 12px 0;margin-right:24px;font-size:14px;border-bottom:2px solid transparent;color:var(--muted)}.tabs button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}.tabs button:last-child{margin-right:0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:12px}.control output{font-family:var(--mono);color:var(--green)}input[type=range]{width:100%;height:22px;margin:0;accent-color:var(--green);cursor:ew-resize;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-7px}input[type=range]:focus-visible{outline-offset:4px}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans)}svg text:not([fill]){fill:currentColor}svg .svg-mono{font-family:var(--mono)}svg .svg-serif{font-family:var(--serif)}svg .stroke{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* A fixed stage with responsive compositions, not a scrolling web page. */
+.masthead{position:fixed;z-index:10;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:var(--paper)}.brand{font-weight:650;font-size:16px;letter-spacing:-.04em}.brand b{color:var(--green)}.mast-meta{font:12px var(--mono);letter-spacing:.04em;color:var(--muted)}.slide{position:absolute;inset:64px 0 64px;padding:34px 5vw;display:none;align-items:center;justify-content:center;overflow:hidden}.slide.active{display:flex;animation:arrive .35s ease}.page{width:100%;max-width:1240px;position:relative}.slide.dark{background:var(--ink);color:var(--paper);--muted:#B7B8AA;--line:#494B43}.slide.green{background:var(--green);color:var(--paper);--muted:#D5DFCE;--line:#64987A}.dark .accent,.green .accent{color:var(--lime)}.dark :focus-visible,.green :focus-visible{outline-color:var(--lime)}.statement .page{padding:12px 0}.statement .lede{max-width:640px}.statement .eyebrow{margin-bottom:32px}.chrome{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--paper);height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}.chrome-left,.chrome-right{display:flex;align-items:center;gap:20px}.chrome button{font-size:13px;padding:9px 5px}.chrome kbd{font:11px var(--mono);margin-left:5px;color:var(--muted)}.version{font:12px var(--mono);display:flex;align-items:center;gap:10px}.version span{color:var(--green)}.version a{color:var(--muted);text-decoration:none}.version a:hover{text-decoration:underline}.chapter{font-size:12px;color:var(--muted)}.counter{font:12px var(--mono);min-width:62px;text-align:center}.nav{font-size:22px!important;min-width:34px}.progress{position:absolute;height:2px;top:-1px;left:0;background:var(--green);transition:width .25s;width:0}.cover{display:grid;grid-template-columns:1.45fr .55fr;gap:20px;align-items:center}.cover-art{position:relative;color:var(--green)}.cover-art svg{max-height:360px}.cover-label{font:12px var(--mono);letter-spacing:.08em;text-align:center;margin-top:18px}.cover-bottom{margin-top:42px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:15px}.room-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:center}.room-number{font:150px/.95 var(--serif);letter-spacing:-.08em}.room-list{display:flex;gap:22px;margin-top:22px;font-size:14px;color:var(--muted)}.agenda{display:grid;grid-template-columns:1fr;gap:0}.agenda button{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;text-align:left;padding:23px 0;border-bottom:1px solid var(--line)}.agenda .time{font:14px var(--mono);color:var(--green)}.agenda strong{font:36px var(--serif);font-weight:400}.agenda small{font-size:14px;color:var(--muted)}.section-index{position:absolute;right:0;top:-35px;font:clamp(180px,26vw,380px)/1 var(--serif);color:rgba(255,255,255,.08);pointer-events:none}.section-title{font-size:clamp(90px,12vw,176px)}
+/* The lens: how we see things here before splitting into Self and Business. */
+.lens-flow{margin:24px 0 10px}.lens-flow svg{height:84px}.lens-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:16px}.lens-step{text-align:left;padding:20px 0 18px;border-top:2px solid var(--line);transition:border-color .25s,opacity .25s;opacity:.62}.lens-step:hover{opacity:.9}.lens-step[aria-pressed=true]{border-top-color:var(--lime);opacity:1}.lens-step .lens-num{display:block;font:12px var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:10px}.lens-step[aria-pressed=true] .lens-num{color:var(--lime)}.lens-step .lens-word{display:block;font:clamp(38px,4.8vw,66px)/1 var(--serif);letter-spacing:-.04em;margin-bottom:12px}.lens-step .lens-tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:4px 8px;border:1px solid var(--line);color:var(--muted);margin-bottom:12px}.lens-step[aria-pressed=true] .lens-tag{border-color:var(--lime);color:var(--lime)}.lens-step p{font-size:15px;line-height:1.45;color:var(--muted)}.lens-readout{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:24px}.lens-readout strong{font:clamp(22px,2.2vw,30px)/1.25 var(--serif);font-weight:400;max-width:780px}
+/* Food: fixed endpoints and a physically contracting middle. */
+.food-canvas{margin-top:18px}.food-canvas svg{height:clamp(195px,26vh,280px)}.food-node{transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s}.food-frame{transition:x .65s,width .65s}.food-bottom{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:18px}.food-reading{font:clamp(27px,3vw,42px)/1.15 var(--serif);letter-spacing:-.02em}.era-range{margin-top:15px}.range-labels{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);margin-top:8px}.universal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:center;margin:32px 0 26px}.universal>div{padding:24px 0;border-top:1px solid var(--line)}.universal .word{font:clamp(42px,5.5vw,80px)/1 var(--serif);letter-spacing:-.04em;margin:12px 0}.universal .middle{color:var(--green)}.dark .universal .middle{color:var(--lime)}.universal .small{min-height:44px}.formula-caption{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:18px}
+/* Cognitive bandwidth: pinched bottleneck vs wide free-flow pipe. */
+.flow-stage{margin-top:20px}.flow-stage svg{height:clamp(185px,24vh,250px)}.flow-pipe{transition:d .55s cubic-bezier(.22,.8,.22,1),fill .45s,stroke .45s}.flow-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:20px}.flow-toggle{display:inline-flex;border:1px solid var(--line);background:var(--paper)}.flow-toggle button{padding:10px 18px;font-size:14px;font-weight:500;color:var(--muted);transition:background .2s,color .2s}.flow-toggle button[aria-pressed=true]{background:var(--green);color:var(--paper)}.flow-compare{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.flow-col h3{font:clamp(22px,2.2vw,30px)/1.2 var(--serif);font-weight:400;margin:8px 0 8px}.flow-col p{font-size:15px;line-height:1.5;color:var(--muted)}.flow-col.dim{opacity:.45;transition:opacity .3s}.flow-col.lit{opacity:1;transition:opacity .3s}.exercise{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:center}.exercise-title{font-size:clamp(44px,5.2vw,82px);line-height:1.05;letter-spacing:-.04em}.exercise-input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;resize:none;height:104px;margin-top:28px;font:24px/1.4 var(--serif);padding:10px 0}.clock-col{display:flex;flex-direction:column;align-items:center}.clock-face{width:100%;max-width:250px;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.clock-value{font:clamp(52px,4.8vw,72px) var(--serif);font-variant-numeric:tabular-nums;line-height:1}.clock-face button{color:var(--green);font-size:14px}.exercise-prompts{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+/* X vs X/Y: crystal-clear static economics + clickable Augment vs Replace visual. */
+.xy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:28px}.xy-step{border-top:1px solid var(--line);padding-top:18px}.xy-step.highlight{border-top:2px solid var(--green)}.xy-num{font:clamp(34px,4vw,54px)/1.05 var(--serif);letter-spacing:-.04em;margin:10px 0 8px}.xy-step.highlight .xy-num{color:var(--green)}.xy-bar-wrap{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.xy-bar-track{height:52px;display:flex;width:100%;border:1px solid var(--line);overflow:hidden;margin:12px 0}.xy-seg-cost{width:12%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:13px var(--mono);min-width:96px}.xy-seg-gap{flex:1;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font:15px var(--sans);font-weight:500}.xy-seg-gap b{font-family:var(--mono);color:var(--lime);font-weight:500}.xy-note{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--muted)}.ar-stage{margin-top:22px;border:1px solid var(--line);padding:18px 22px;cursor:pointer;transition:border-color .25s;background:rgba(255,255,255,.02)}.ar-stage:hover{border-color:var(--lime)}.ar-stage svg{height:clamp(195px,27vh,275px)}.ar-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}.ar-toggle{display:inline-flex;border:1px solid var(--line)}.ar-toggle button{padding:10px 18px;font-size:14px;color:var(--muted);transition:background .2s,color .2s}.ar-toggle button[aria-pressed=true]{background:var(--lime);color:var(--ink);font-weight:600}.ar-caption{font:clamp(20px,2vw,27px)/1.3 var(--serif);max-width:740px}.ar-fade{transition:opacity .45s ease,transform .45s ease}.mobile-diagram{display:none}.m-card{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;background:var(--paper)}.dark .m-card{background:#1E201D;color:var(--paper)}.m-card.accent-card{background:#E7EDE1;border-color:var(--green)}.dark .m-card.accent-card{background:#0D6B4A;border-color:var(--lime)}.m-card.warn-card{background:#F4E9E4;border-color:var(--rust)}.dark .m-card.warn-card{background:#2A2724;border-color:var(--rust)}.m-card small{display:block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;opacity:.8}.m-card strong{display:block;font:20px/1.2 var(--serif);font-weight:400}.m-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.m-pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--paper)}.accent-card .m-pill{background:var(--green)}.m-arrow{text-align:center;font:13px var(--mono);color:var(--muted);margin:4px 0 8px}.responsibility{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}.responsibility article{border-top:1px solid var(--line);padding-top:18px}.responsibility h3{font:34px var(--serif);margin:15px 0}.ownership-chain{font-size:18px;line-height:1.6;max-width:440px;color:var(--muted)}.ownership-chain strong{color:var(--ink);font-weight:500}.responsibility .result-line{color:var(--green);font-size:19px;margin-top:28px}.reveal{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}.reveal summary{cursor:pointer;font-size:16px}.reveal p{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5;max-width:1000px}
+/* A kitchen curtain that closes over the process, while the plate remains. */
+.kitchen-svg{height:clamp(210px,29vh,310px);margin:28px 0 20px}.curtain{transition:transform .8s cubic-bezier(.22,.7,.15,1)}.curtain.open{transform:translateY(-175px)}.kitchen-foot{display:flex;align-items:center;justify-content:space-between;gap:35px}.kitchen-foot p{font:26px var(--serif);max-width:610px}.flip-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.flip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-left:1px solid var(--line);border-top:1px solid var(--line)}.flip{min-height:180px;padding:19px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:background .3s,color .3s}.flip[aria-pressed=true]{background:var(--green);color:var(--paper)}.flip .flip-label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px}.flip .flip-title{font:24px/1.15 var(--serif);letter-spacing:-.02em}.flip .flip-detail{font-size:13px;line-height:1.35;color:var(--muted)}.flip[aria-pressed=true] .flip-detail{color:#DEE7D7}.flip[aria-pressed=true] .flip-label{color:var(--lime)}.flip.changed .flip-title{animation:flip-in .35s}.offer-line{font:clamp(30px,4vw,55px)/1.35 var(--serif);letter-spacing:-.025em;max-width:1110px;margin:30px 0}.offer-line em{color:var(--green);border-bottom:1px solid var(--green)}.offer-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:35px}.offer-checks button{text-align:left;padding:18px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.4}.offer-checks button:before{content:'○';margin-right:12px;color:var(--green)}.offer-checks button[aria-pressed=true]:before{content:'●'}.offer-checks small{display:block;margin:10px 0 0 28px;font-size:14px;color:var(--muted)}.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:30px 70px;margin-top:35px}.takeaways p{font:36px/1.15 var(--serif);padding-top:18px;border-top:1px solid var(--line);letter-spacing:-.025em}.takeaways span{display:block;font:12px var(--mono);margin-bottom:14px;color:var(--lime)}
+/* Live, editable whiteboard. */
+.hot-top{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-top:24px}.hot-name{width:100%;max-width:610px}.field-label{font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;display:block;color:var(--muted);margin-bottom:8px}.hot-name input{background:transparent;border:0;border-bottom:1px solid var(--line);width:100%;font:30px var(--serif);padding:6px 0}.hot-math{display:flex;gap:20px;align-items:center}.hot-math input{width:100px;font:20px var(--mono);padding:6px 0;border:0;border-bottom:1px solid var(--line);background:transparent}.hot-math .factor{width:60px}.hot-board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.hot-column{padding:18px 24px 16px 0;min-width:0}.hot-column+.hot-column{border-left:1px solid var(--line);padding-left:24px}.hot-column button{font:25px var(--serif);padding:0 0 9px;display:block}.hot-column.active{box-shadow:inset 0 3px var(--green)}.hot-column textarea{width:100%;height:100px;resize:none;border:none;background:transparent;font:18px/1.45 var(--sans);padding:6px 0;display:block}.hot-column .prompt{font-size:13px;line-height:1.4;color:var(--muted);margin:6px 0 10px}.hot-column input{background:transparent;border:0;border-bottom:1px solid var(--line);font-size:14px;width:100%;padding:7px 0}.hot-bottom{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;margin-top:18px}.hot-cost{font:30px var(--mono);color:var(--green);letter-spacing:-.04em}.hot-trial{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:16px;padding:8px 0}.hot-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}.hot-tools .row{flex-wrap:wrap}.hot-tools select{max-width:210px;padding:9px 28px 9px 10px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font-size:13px}.hot-tools .button{font-size:13px;padding:9px 12px}.hot-status{font-size:12px;color:var(--muted)}
+/* Accessible overlays. */
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:28px;max-width:min(1100px,92vw);max-height:85dvh;width:100%;box-shadow:0 20px 80px #0003}dialog::backdrop{background:#141413b5;backdrop-filter:blur(5px)}dialog h2{font-size:36px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.overview-grid button{border:1px solid var(--line);padding:17px;text-align:left;min-height:108px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}.overview-grid button[aria-current=true]{background:var(--green);color:var(--paper)}.overview-grid strong{font:23px/1.1 var(--serif);font-weight:400}.overview-grid small{font:11px var(--mono)}#notes{position:fixed;bottom:75px;right:5vw;left:auto;top:auto;width:650px;max-width:90vw;margin:0;max-height:60dvh}#notes .notes-copy{font-size:17px;line-height:1.65;white-space:pre-line}#notes .notes-time{font:13px var(--mono);color:var(--green);margin-bottom:14px}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--ink);color:var(--paper);z-index:100;font-size:14px;max-width:90vw}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes flip-in{from{opacity:0;transform:rotateX(20deg)}to{opacity:1;transform:rotateX(0)}}
+@media(max-width:1000px){.slide{padding:28px 5vw}.cover{grid-template-columns:1fr .37fr}.cover .mega{font-size:clamp(70px,10.5vw,105px)}.cover-art svg{height:230px}.cover-bottom{margin-top:34px}.flow-compare{gap:24px}.exercise{grid-template-columns:minmax(0,1fr) 210px;gap:32px}.exercise-title{font-size:clamp(40px,5.6vw,64px)}.food-bottom{gap:30px}.xy-grid{gap:18px}.flip{min-height:188px;padding:16px}.flip .flip-title{font-size:22px}.responsibility{gap:35px}.hot-column{padding-right:16px}.hot-column+.hot-column{padding-left:16px}.hot-column textarea{font-size:16px;height:112px}.hot-math{gap:12px}.hot-name{max-width:400px}.hot-name input{font-size:26px}.chrome-left,.chrome-right{gap:13px}.chapter{display:none}.overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.takeaways{gap:26px 40px}.takeaways p{font-size:31px}}
+@media(max-height:760px) and (min-width:701px){.masthead{height:52px}.slide{inset:52px 0 54px;padding-top:20px;padding-bottom:20px}.chrome{height:54px}.eyebrow{margin-bottom:12px}.spaced{margin-top:18px}h2{font-size:clamp(36px,4vw,56px)}.mega{font-size:clamp(68px,9vw,120px)}.cover-art svg{height:250px}.cover-bottom{margin-top:26px}.food-canvas svg{height:190px}.food-bottom{margin-top:8px}.flow-stage{margin-top:12px}.flow-stage svg{height:175px}.flow-bar{margin-top:12px}.flow-compare{margin-top:14px;padding-top:12px}.xy-grid{margin-top:18px}.xy-bar-wrap{margin-top:18px;padding-top:14px}.xy-bar-track{height:44px}.ar-stage{margin-top:14px;padding:12px 16px}.ar-stage svg{height:190px}.ar-bar{margin-top:12px}.flip-grid{margin-top:18px}.flip{min-height:157px;padding:15px 18px;gap:8px}.flip .flip-title{font-size:23px}.kitchen-svg{height:220px;margin:18px 0}.hot-top{margin-top:16px}.hot-board{margin-top:18px}.hot-column{padding-top:12px;padding-bottom:12px}.hot-column textarea{height:85px}.hot-bottom{margin-top:12px}.hot-tools{margin-top:12px}.offer-checks{margin-top:22px}.offer-line{margin:22px 0}.takeaways{margin-top:26px;gap:24px 55px}.takeaways p{font-size:32px}.universal{margin:24px 0}.lens-flow{margin:16px 0 6px}.lens-flow svg{height:68px}.lens-grid{margin-top:12px}.lens-step{padding:14px 0 12px}.lens-readout{margin-top:16px;padding-top:14px}.section-title{font-size:clamp(85px,11vw,150px)}}
+@media(max-width:700px){html,body{overflow:auto}.masthead{padding:0 22px;height:52px}.mast-meta{font-size:10px}.slide{inset:52px 0 64px;padding:25px 22px;overflow-y:auto;align-items:flex-start}.page{margin:auto 0}.chrome{padding:0 15px;gap:8px}.chrome-left,.chrome-right{gap:8px}.chrome kbd{display:none}.chrome button{font-size:12px}.version{gap:6px;font-size:11px}.counter{font-size:11px;min-width:48px}.chrome .nav{min-width:25px}h2{font-size:37px}.mega{font-size:65px!important}.cover{grid-template-columns:1fr}.cover-art{display:none}.cover-bottom{flex-direction:column;gap:10px}.eyebrow{font-size:11px;margin-bottom:15px}.lens-grid,.flow-compare,.xy-grid,.exercise{grid-template-columns:1fr;gap:20px}.lens-readout{flex-direction:column;gap:8px}.flow-stage svg,.ar-stage svg{display:none}.mobile-diagram{display:block}.xy-bar-track{flex-direction:column;height:auto}.xy-seg-cost{width:100%;padding:10px 14px;justify-content:flex-start}.xy-seg-gap{padding:14px;flex-direction:column;align-items:flex-start;gap:6px}.hot-tools select{width:100%;max-width:none}.section-title{font-size:75px}.section-index{font-size:200px}.food-canvas svg{height:auto;min-height:135px}.food-bottom{grid-template-columns:1fr;gap:15px}.food-reading{font-size:29px}.tabs button{font-size:12px;margin-right:10px;padding-right:5px}.universal{gap:15px;margin:30px 0}.universal .word{font-size:33px}.universal .small{font-size:12px}.formula-caption{font-size:16px}.clock-face{width:170px}.clock-value{font-size:48px}.exercise{grid-template-columns:1fr}.exercise-input{height:85px}.responsibility{gap:20px;margin-top:25px}.responsibility h3{font-size:26px}.ownership-chain{font-size:16px}.responsibility .result-line{font-size:16px}.kitchen-svg{height:auto;margin:28px 0}.kitchen-foot{align-items:start;flex-direction:column;gap:18px}.kitchen-foot p{font-size:23px}.flip-grid{grid-template-columns:1fr 1fr}.flip{min-height:173px;padding:14px}.flip .flip-title{font-size:21px}.flip .flip-label{font-size:10px}.flip .flip-detail{font-size:12px}.flip-header{display:block}.flip-header .text-button{margin-top:10px}.offer-line{font-size:30px}.offer-checks{grid-template-columns:1fr;gap:8px}.offer-checks button{padding:12px 0}.offer-checks small{margin-top:4px}.takeaways{gap:23px}.takeaways p{font-size:27px}.hot-top{flex-wrap:wrap;gap:16px}.hot-name{max-width:none}.hot-math{width:100%;justify-content:space-between}.hot-board{grid-template-columns:1fr}.hot-column+.hot-column{border-left:0;border-top:1px solid var(--line);padding-left:0}.hot-column textarea{height:70px}.hot-bottom{grid-template-columns:1fr}.hot-tools{flex-wrap:wrap}.hot-status{width:100%}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{padding:20px}.overview-grid button{padding:12px}.overview-grid strong{font-size:21px}.dialog-head h2{font-size:29px}}
+
+/* The two live worksheets need their own vertical budget, especially on projectors. */
+.econ-slide .eyebrow{margin-bottom:12px}
+.econ-title h2{font-size:clamp(38px,4vw,56px)}
+.econ-controls{margin-top:16px;padding-bottom:6px}
+.econ-controls .control label{margin-bottom:8px}
+.econ-settings{margin:4px 0 10px}
+.econ-settings .text-button{padding:5px 0}
+.ledger th strong{font-size:27px}
+.ledger th{padding-top:0;padding-bottom:10px}
+.ledger td{padding-top:8px;padding-bottom:8px}
+.ledger .profit td{padding-top:10px;padding-bottom:8px}
+.ledger .profit td:not(:first-child){font-size:clamp(26px,2.7vw,36px)}
+.econ-chart{height:26px;margin-top:6px}
+.econ-footer{margin-top:8px}
+.hot-column textarea{height:100px}
+@media(max-height:760px) and (min-width:701px){
+.econ-slide .eyebrow{font-size:12px;margin-bottom:8px}
+.econ-title h2{font-size:40px}
+.econ-controls{margin-top:12px;padding-bottom:4px}
+.econ-controls .control label{margin-bottom:6px}
+.econ-settings{margin:2px 0 8px;font-size:12px}
+.econ-settings input{padding:2px;font-size:13px}
+.econ-settings .text-button{padding:3px 0;font-size:13px}
+.ledger{font-size:16px}.ledger th strong{font-size:25px}
+.ledger th span{font-size:12px;margin-top:3px}
+.ledger th{padding-bottom:8px}.ledger td{padding-top:6px;padding-bottom:6px}
+.ledger .profit td{padding-top:8px;padding-bottom:6px}
+.ledger .profit td:not(:first-child){font-size:30px}
+.econ-chart{height:21px;margin-top:4px}
+.econ-footer strong{font-size:18px}.econ-footer .caption{font-size:12px}
+.hot-slide h2{font-size:44px;margin-top:16px}
+.hot-name input{font-size:27px}
+.hot-column button{font-size:24px;padding-bottom:6px}
+.hot-column .prompt{margin:4px 0 6px}
+.hot-column textarea{height:70px}
+}
+@media(max-width:700px){.econ-controls{margin-top:18px}.econ-title h2{font-size:35px}.ledger th strong{font-size:22px}.ledger .profit td:not(:first-child){font-size:22px}.hot-column textarea{height:70px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{html,body{height:auto;overflow:visible}.masthead,.chrome,dialog,.toast{display:none!important}.slide,.slide.active{display:flex;position:relative;inset:auto;min-height:190mm;page-break-after:always;break-after:page;padding:12mm;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.slide:last-child{page-break-after:auto}.slide .page{max-width:none;transform:none!important}.eyebrow{font-size:11px}.button,.text-button{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<!-- All diagrams, styles and scripts are inline. No network or build step required. -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="icon-deer" viewBox="0 0 100 100"><g class="stroke"><path d="M22 46 40 39 61 43 73 28 83 31 79 41 70 48 66 66 61 83M29 48 30 67 24 83M37 48 43 64 44 83M62 48 56 65 52 83M23 47 15 38M74 29 70 16 62 12M71 19 78 10M78 30 83 19 91 16M83 21 81 12"/><circle cx="80" cy="33" r="1.4" fill="currentColor"/></g></symbol>
+<symbol id="icon-market" viewBox="0 0 100 100"><g class="stroke"><path d="M19 44 27 23H73L81 44M24 44V80H76V44M18 44H82M35 24 31 44M50 24V44M65 24 69 44M34 80V57H52V80M61 56H70V67H61Z"/><path d="M19 44Q26 55 34 44Q42 55 50 44Q58 55 66 44Q74 55 81 44"/></g></symbol>
+<symbol id="icon-fire" viewBox="0 0 100 100"><g class="stroke"><path d="M50 16C53 38 72 36 73 54C78 82 28 87 27 60C26 45 41 35 42 25C46 31 47 37 45 46C55 38 56 32 50 16Z"/><path d="M49 51C66 66 55 79 48 78C35 76 38 62 49 51Z"/></g></symbol>
+<symbol id="icon-phone" viewBox="0 0 100 100"><g class="stroke"><rect x="29" y="13" width="42" height="74" rx="5"/><path d="M41 19H59M45 79H55M38 49 47 58 63 40"/></g></symbol>
+<symbol id="icon-plate" viewBox="0 0 100 100"><g class="stroke"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="20"/><path d="M10 19V81M5 19V35Q10 43 15 35V19M89 19V81M89 19Q78 40 89 45"/></g></symbol>
+<symbol id="icon-farm" viewBox="0 0 100 100"><g class="stroke"><path d="M12 79 48 52 86 79M12 66 48 40 86 66M12 53 48 28 86 53M49 13V65M49 28Q30 30 32 15Q48 14 49 28M49 40Q69 40 68 25Q51 26 49 40"/></g></symbol>
+<symbol id="icon-pot" viewBox="0 0 100 100"><g class="stroke"><path d="M24 43H76V66Q76 76 65 76H35Q24 76 24 66ZM15 48H24M76 48H85M20 37H80M42 31V26H58V31M30 83H70M40 18Q33 10 40 4M59 18Q52 10 59 4"/></g></symbol>
+</defs></svg>
+<header class="masthead"><div class="brand">dhandha<span style="font-weight:400"> school</span><b> /</b></div><span class="mast-meta">COHORT 02 &nbsp;·&nbsp; FOUNDER TECH SESSION</span></header>
+<main id="deck" aria-label="Dhandha School interactive slide deck">
+<section class="slide active" data-title="AI for Self. AI for Business." data-chapter="Opening" data-minutes="2">
+<div class="page"><p class="eyebrow">Dhandha School · Cohort 2 · Founder Tech Session</p><div class="cover"><div><h1 class="mega">AI for Self.<br><em class="accent">AI for Business.</em></h1><p class="lede">When the work between intent and result collapses,<br>everything you do — and everything you build — changes.</p></div><div class="cover-art" aria-hidden="true"><svg viewBox="0 0 300 350"><circle cx="150" cy="162" r="128" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="150" cy="162" r="100" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="2 7"/><line x1="48" y1="162" x2="252" y2="162" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="66" cy="162" r="24" fill="#FAF8F4" stroke="currentColor" stroke-width="1.6"/><text x="66" y="166" text-anchor="middle" font-size="10" class="svg-mono">INTENT</text><rect x="116" y="140" width="68" height="44" rx="22" fill="#E7EDE1" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><text x="150" y="166" text-anchor="middle" font-size="10" class="svg-mono">WORK</text><circle cx="234" cy="162" r="24" fill="#0D6B4A" stroke="currentColor" stroke-width="1.6"/><text x="234" y="166" text-anchor="middle" font-size="10" class="svg-mono" style="fill:#FAF8F4">RESULT</text><text x="150" y="320" text-anchor="middle" font-size="12" class="svg-mono">ONE LENS · TWO HALVES</text></svg></div></div><div class="cover-bottom rule"><span>No tools list. One mental model that travels.</span><span class="mono small">7:30–9:00 PM IST &nbsp;/&nbsp; 90 MIN</span></div></div></section>
+<section class="slide dark" data-title="How we see things here" data-chapter="The Lens" data-minutes="3">
+<div class="page"><p class="eyebrow">How we see things here</p><h2>Every job is <em class="accent">three steps.</em></h2>
+<div class="lens-flow"><svg viewBox="0 0 1100 84" role="img" aria-label="Intent connects through Work to Result"><line x1="180" y1="42" x2="920" y2="42" stroke="#494B43" stroke-width="1.5" stroke-dasharray="4 6"/><circle id="lensDot0" cx="180" cy="42" r="24" fill="#141413" stroke="#D5E89B" stroke-width="2"/><text x="180" y="47" text-anchor="middle" font-size="13" class="svg-mono" fill="#D5E89B">01</text><rect id="lensDot1" x="455" y="16" width="190" height="52" rx="26" fill="#1E2B22" stroke="#64987A" stroke-width="1.5" stroke-dasharray="5 4"/><text x="550" y="47" text-anchor="middle" font-size="13" class="svg-mono" fill="#FAF8F4">THE MIDDLE</text><circle id="lensDot2" cx="920" cy="42" r="24" fill="#141413" stroke="#64987A" stroke-width="1.5"/><text x="920" y="47" text-anchor="middle" font-size="13" class="svg-mono" fill="#FAF8F4">03</text></svg></div>
+<div class="lens-grid" role="group" aria-label="Three parts of the Intent Work Result lens"><button class="lens-step" data-lens="0" aria-pressed="true"><span class="lens-num">01 / ANCHOR</span><span class="lens-word">Intent</span><span class="lens-tag">Stays human</span><p>What you actually want. Nutrition. Closed books. Ten new buyers.</p></button><button class="lens-step" data-lens="1" aria-pressed="false"><span class="lens-num">02 / FRICTION</span><span class="lens-word">Work</span><span class="lens-tag">What AI collapses</span><p>Everything standing in the way — hunting, reading, chasing, coding, reconciling.</p></button><button class="lens-step" data-lens="2" aria-pressed="false"><span class="lens-num">03 / OUTCOME</span><span class="lens-word">Result</span><span class="lens-tag">What gets valued</span><p>What “done” looks like. A meal on the plate. GST filed. Meetings on the calendar.</p></button></div>
+<div class="lens-readout"><strong id="lensReadout">Intent barely changes across centuries. Everything else is negotiable.</strong><span class="mono small muted">Click each step · 1 / 2 / 3</span></div></div></section>
+<section class="slide" data-title="One loop. Any altitude." data-chapter="The Lens" data-minutes="3">
+<div class="page"><p class="eyebrow">Before we split into self &amp; business</p><h2>One loop. <em class="accent">Any altitude.</em></h2>
+<div class="tabs spaced" role="group" aria-label="Lens track"><button data-track="self" aria-pressed="true">For yourself</button><button data-track="business" aria-pressed="false">For a business</button></div>
+<div class="universal"><div><span class="small">What you want</span><p class="word">Intent</p><p class="small" id="modelIntent">I need nutrition.</p></div><div class="middle"><span class="small">What stands in the way</span><p class="word">Work</p><p class="small" id="modelWork">Source. Prepare. Cook.</p></div><div><span class="small">What “done” looks like</span><p class="word">Result</p><p class="small" id="modelResult">A meal on my plate.</p></div></div>
+<div class="row"><p class="formula-caption" style="flex:1">A result at one level becomes work at the next — for you, and for your customer.</p><button class="button primary" id="modelNext">Zoom out one level</button></div></div></section>
+<section class="slide green statement" data-title="AI for Self" data-chapter="Self" data-minutes="1"><div class="page"><span class="section-index" aria-hidden="true">01</span><p class="eyebrow">Part one</p><h2 class="section-title">AI for <em>Self</em></h2><p class="lede">Applying Intent → Work → Result to your own day.</p></div></section>
+<section class="slide" data-title="Same hunger. Less hunting." data-chapter="Self" data-minutes="6">
+<div class="page"><p class="eyebrow">An old human need</p><h2>Same hunger. <em class="accent">Less hunting.</em></h2><div class="tabs spaced" role="group" aria-label="Food era"><button data-era="0" aria-pressed="true">Hunt a deer</button><button data-era="1" aria-pressed="false">Market & kitchen</button><button data-era="2" aria-pressed="false">Zomato</button></div>
+<div class="food-canvas"><svg viewBox="0 0 1100 245" role="img" aria-labelledby="foodSvgTitle foodSvgDesc"><title id="foodSvgTitle">Intent stays fixed while work collapses</title><desc id="foodSvgDesc">Five work steps connect hunger to a meal. Move the era slider to compress them into a single order.</desc><path d="M135 120H965" stroke="#A7AC9E" stroke-width="1.3"/><circle cx="110" cy="120" r="47" fill="#FAF8F4" stroke="#0D6B4A" stroke-width="1.5"/><text x="110" y="129" text-anchor="middle" font-size="31" class="svg-serif">Want</text><text x="110" y="32" text-anchor="middle" font-size="18" class="svg-mono">INTENT</text><text x="110" y="201" text-anchor="middle" font-size="21">I need food.</text><rect class="food-frame" id="foodFrame" x="235" y="62" width="630" height="117" rx="58" fill="#E7EDE1"/><g id="foodNodes"></g><circle cx="990" cy="120" r="47" fill="#FAF8F4" stroke="#0D6B4A" stroke-width="1.5"/><use href="#icon-plate" x="955" y="85" width="70" height="70" style="color:#0D6B4A"/><text x="990" y="32" text-anchor="middle" font-size="18" class="svg-mono">RESULT</text><text x="990" y="201" text-anchor="middle" font-size="21">I eat.</text><text x="550" y="32" text-anchor="middle" font-size="18" class="svg-mono" fill="#67685E">YOUR WORK</text></svg></div>
+<div class="food-bottom"><div><p class="food-reading" id="foodReading">Find the deer.<br>Become the kitchen.</p><p class="caption spaced" id="foodDetail">Track · hunt · carry · light a fire · cook</p></div><div><label class="small" for="foodRange">Drag through the evolution of food</label><input class="era-range" id="foodRange" type="range" min="0" max="2" step="0.01" value="0"><div class="range-labels"><span>HUNT</span><span>MARKET</span><span>ORDER</span></div><p class="caption spaced">The work moves elsewhere. The intent never moves.</p></div></div></div></section>
+<section class="slide" data-title="Cognitive bandwidth isn’t the bottleneck anymore." data-chapter="Self" data-minutes="8">
+<div class="page"><p class="eyebrow">The shift in cognitive work</p><h2>Cognitive bandwidth isn’t the bottleneck. <em class="accent">It’s free-flowing.</em></h2>
+<div class="flow-bar">
+  <div class="tabs" role="group" aria-label="Founder perspective"><button data-role="operator" aria-pressed="true">Traditional Operator</button><button data-role="builder" aria-pressed="false">Tech Builder</button></div>
+  <div class="flow-toggle" role="group" aria-label="Before or after AI"><button data-flow="choked" aria-pressed="true">Before · Bottlenecked</button><button data-flow="open" aria-pressed="false">Now · Free-flow</button></div>
+</div>
+<div class="flow-stage" id="flowCanvas" style="cursor:pointer" title="Click to toggle bottleneck vs free-flow">
+  <svg viewBox="0 0 1100 225" role="img" aria-labelledby="flowTitle flowDesc">
+    <title id="flowTitle">Cognitive bandwidth widens from a bottleneck to free-flow</title>
+    <desc id="flowDesc">Before AI, work piles up at a narrow cognitive bottleneck. With AI, the channel opens wide so intent flows directly to results.</desc>
+    <text x="120" y="26" text-anchor="middle" font-size="14" class="svg-mono" fill="#67685E">YOUR INTENT</text>
+    <text x="550" y="26" text-anchor="middle" font-size="14" class="svg-mono" id="flowMidLabel" fill="#A64F37">COGNITIVE BOTTLENECK (CHOKED)</text>
+    <text x="980" y="26" text-anchor="middle" font-size="14" class="svg-mono" fill="#0D6B4A">RESULTS SHIPPED</text>
+    <path id="flowPipeShape" class="flow-pipe" d="M210 52 C425 52 475 98 550 98 C625 98 675 52 890 52 L890 182 C675 182 625 136 550 136 C475 136 425 182 210 182 Z" fill="#F4E9E4" stroke="#A64F37" stroke-width="1.6"/>
+    <rect x="20" y="52" width="190" height="130" fill="#FAF8F4" stroke="#141413" stroke-width="1.5"/>
+    <text x="115" y="110" text-anchor="middle" font-size="25" class="svg-serif">Big goals</text>
+    <text x="115" y="138" text-anchor="middle" font-size="13" fill="#67685E" id="flowIntentSub">Tenders · Pricing · Sales</text>
+    <rect x="890" y="52" width="190" height="130" fill="#E7EDE1" stroke="#0D6B4A" stroke-width="1.6"/>
+    <text x="985" y="110" text-anchor="middle" font-size="25" class="svg-serif" id="flowResultTitle">Trickle</text>
+    <text x="985" y="138" text-anchor="middle" font-size="13" fill="#0D6B4A" id="flowResultSub">1 bid / week</text>
+    <g id="flowPills"></g>
+    <text x="550" y="212" text-anchor="middle" font-size="14" class="svg-mono" fill="#67685E" id="flowHint">CLICK DIAGRAM OR TOGGLE TO OPEN THE CHANNEL</text>
+  </svg>
+  <div class="mobile-diagram" id="flowMobile"></div>
+</div>
+<div class="flow-compare">
+  <div class="flow-col lit" id="flowColBefore"><span class="mono small muted">BEFORE · STUCK IN THE MIDDLE</span><h3 id="flowBeforeTitle">Your brain ran out of hours.</h3><p id="flowBeforeCopy">Reading 80-page tenders, checking specs, building costing sheets — good ideas stalled because you only had so much mental bandwidth in a day.</p></div>
+  <div class="flow-col dim" id="flowColAfter"><span class="mono small accent">NOW · HIT THAT HIGHER MARK</span><h3 id="flowAfterTitle">Stop aiming at small tasks.</h3><p id="flowAfterCopy">AI absorbs the reading, drafting and comparison. Your job moves up to setting sharp intent and approving the best bids.</p></div>
+</div></div></section>
+<section class="slide" id="deerSlide" data-title="Where are you still bottlenecked?" data-chapter="Self" data-minutes="4">
+<div class="page"><p class="eyebrow">A minute for yourself</p><div class="exercise"><div><h2 class="exercise-title">Where are you<br><em class="accent">still bottlenecked?</em></h2><textarea class="exercise-input" id="deerTask" data-save="deer-task" aria-label="A task still bottlenecked by your cognitive bandwidth" placeholder="This week, my brain got stuck doing…"></textarea><div class="exercise-prompts"><span>Name the repeat cognitive work.</span><span>What bigger outcome would this unlock?</span></div></div><div class="clock-col"><div class="clock-face"><output class="clock-value" id="auditTime">1:00</output><button id="auditTimer">Start a quiet minute</button></div><button class="text-button spaced" id="auditReset">Reset minute</button></div></div></div></section>
+<section class="slide green statement" data-title="AI for Business" data-chapter="Business" data-minutes="1"><div class="page"><span class="section-index" aria-hidden="true">02</span><p class="eyebrow">Part two</p><h2 class="section-title">AI for<br><em>Business</em></h2><p class="lede">Most service businesses exist because the customer doesn’t have the cognitive bandwidth to do the work.</p></div></section>
+<section class="slide" data-title="The math: X vs. X / Y" data-chapter="Business" data-minutes="5">
+<div class="page"><p class="eyebrow">Why a business exists here</p><h2>Customer pays <em class="accent">₹X</em>.<br>AI delivers it <em class="accent">Y× cheaper.</em></h2>
+<div class="xy-grid">
+  <div class="xy-step"><span class="mono small muted">01 / TODAY</span><p class="xy-num">₹X</p><p class="small"><strong>Example: ₹25,000 / mo for an accountant.</strong><br><span class="muted">The customer pays X because they don’t have the cognitive bandwidth to close their own books.</span></p></div>
+  <div class="xy-step"><span class="mono small muted">02 / WITH AI</span><p class="xy-num">₹X / Y</p><p class="small"><strong>Assumed 10× cheaper → ₹2,500 / mo.</strong><br><span class="muted">AI does the heavy lifting — reconciliation, drafting, checks — including human review &amp; QA.</span></p></div>
+  <div class="xy-step highlight"><span class="mono small accent">03 / THE BUSINESS</span><p class="xy-num">The Gap</p><p class="small"><strong>Price below ₹X. Deliver at ₹X / Y.</strong><br><span class="muted">Charge ₹18,000: customer saves ₹7,000/mo, and you keep ₹15,500/mo gross contribution before overhead.</span></p></div>
+</div>
+<div class="xy-bar-wrap">
+  <div class="row"><span class="mono small muted">WHAT THE CUSTOMER ALREADY SPENDS (₹X = ₹25,000 / MO)</span><span class="mono small accent">SAME WORK · NEW ECONOMICS</span></div>
+  <div class="xy-bar-track" role="img" aria-label="Delivery cost X divided by Y is a small slice of X; the remaining gap splits into customer savings and your gross contribution">
+    <div class="xy-seg-cost">X/Y · ₹2.5k</div>
+    <div class="xy-seg-gap"><span>Value Gap (X − X/Y) → Customer savings + Your gross margin</span><b>₹22,500 / mo</b></div>
+  </div>
+  <div class="xy-note"><span>Illustrative accounting example — validate real delivery cost &amp; QA in a paid pilot.</span><span class="mono small">Next: how you capture that gap →</span></div>
+</div></div></section>
+<section class="slide dark" data-title="Don’t augment. Replace." data-chapter="Business" data-minutes="6">
+<div class="page"><p class="eyebrow">Business rule 01</p><h2>Don’t augment the industry.<br><em class="accent">Replace it.</em></h2>
+<div class="ar-bar">
+  <div class="ar-toggle" role="group" aria-label="Augment versus Replace diagram"><button data-ar="augment" aria-pressed="true">01 · Augment (Sell a tool)</button><button data-ar="replace" aria-pressed="false">02 · Replace (AI-native firm)</button></div>
+  <span class="mono small muted">Click the diagram or toggle to switch</span>
+</div>
+<div class="ar-stage" id="arStage" title="Click to toggle Augment vs Replace">
+  <svg viewBox="0 0 1100 250" role="img" aria-labelledby="arTitle arDesc">
+    <title id="arTitle">Augmenting an industry vs replacing it</title>
+    <desc id="arDesc">In Augment mode, you sell a small tool to the incumbent firm who keeps the customer. In Replace mode, the incumbent layer disappears and your AI-native business serves the customer directly.</desc>
+    <!-- Customer node (always present) -->
+    <rect x="24" y="56" width="210" height="138" fill="#1E201D" stroke="#FAF8F4" stroke-width="1.6"/>
+    <text x="129" y="96" text-anchor="middle" font-size="13" class="svg-mono" fill="#B7B8AA">PAYING BUYER</text>
+    <text x="129" y="132" text-anchor="middle" font-size="28" class="svg-serif" fill="#FAF8F4">Customer</text>
+    <text x="129" y="164" text-anchor="middle" font-size="13" class="svg-mono" fill="#D5E89B" id="arBuyerBudget">Budget: ₹25,000 / mo</text>
+
+    <!-- AUGMENT GROUP -->
+    <g id="arAugmentGroup" class="ar-fade">
+      <line x1="234" y1="125" x2="364" y2="125" stroke="#FAF8F4" stroke-width="1.8"/>
+      <polygon points="364,119 376,125 364,131" fill="#FAF8F4"/>
+      <text x="302" y="110" text-anchor="middle" font-size="13" class="svg-mono" fill="#FAF8F4">₹25,000 / mo</text>
+      <text x="302" y="148" text-anchor="middle" font-size="12" fill="#B7B8AA">Owns relationship</text>
+
+      <rect x="378" y="42" width="290" height="166" fill="#2A2724" stroke="#A64F37" stroke-width="1.8"/>
+      <text x="523" y="78" text-anchor="middle" font-size="12" class="svg-mono" fill="#E39A85">INCUMBENT FIRM</text>
+      <text x="523" y="114" text-anchor="middle" font-size="27" class="svg-serif" fill="#FAF8F4">CA / Agency / Staff</text>
+      <text x="523" y="146" text-anchor="middle" font-size="13" fill="#B7B8AA">Keeps 85–90% of the money</text>
+      <text x="523" y="172" text-anchor="middle" font-size="13" fill="#B7B8AA">Resists shrinking own team</text>
+
+      <line x1="668" y1="125" x2="812" y2="125" stroke="#A64F37" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <polygon points="812,119 824,125 812,131" fill="#A64F37"/>
+      <text x="744" y="110" text-anchor="middle" font-size="13" class="svg-mono" fill="#E39A85">₹3,000 / mo</text>
+      <text x="744" y="148" text-anchor="middle" font-size="12" fill="#B7B8AA">Tiny tool budget</text>
+
+      <rect x="826" y="76" width="246" height="98" fill="#181917" stroke="#67685E" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="949" y="110" text-anchor="middle" font-size="12" class="svg-mono" fill="#B7B8AA">YOU (BOLT-ON)</text>
+      <text x="949" y="143" text-anchor="middle" font-size="24" class="svg-serif" fill="#FAF8F4">“AI Copilot” SaaS</text>
+    </g>
+
+    <!-- REPLACE GROUP -->
+    <g id="arReplaceGroup" class="ar-fade" style="opacity:0;pointer-events:none">
+      <!-- Ghosted crossed-out incumbent above -->
+      <rect x="396" y="12" width="230" height="44" fill="none" stroke="#494B43" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="511" y="39" text-anchor="middle" font-size="13" class="svg-mono" fill="#67685E">OLD MIDDLEMAN LAYER</text>
+      <line x1="392" y1="34" x2="630" y2="34" stroke="#A64F37" stroke-width="2"/>
+
+      <!-- Direct bold green bridge -->
+      <line x1="234" y1="125" x2="386" y2="125" stroke="#D5E89B" stroke-width="2.6"/>
+      <polygon points="386,118 400,125 386,132" fill="#D5E89B"/>
+      <text x="314" y="108" text-anchor="middle" font-size="14" class="svg-mono" fill="#D5E89B">₹18,000 / mo</text>
+      <text x="314" y="148" text-anchor="middle" font-size="13" fill="#B7B8AA">Pays less · Fits workflow</text>
+
+      <rect x="402" y="74" width="320" height="122" fill="#0D6B4A" stroke="#D5E89B" stroke-width="2"/>
+      <text x="562" y="106" text-anchor="middle" font-size="13" class="svg-mono" fill="#D5E89B">YOU (AI-NATIVE FIRM)</text>
+      <text x="562" y="142" text-anchor="middle" font-size="28" class="svg-serif" fill="#FAF8F4">Your AI Business</text>
+      <text x="562" y="172" text-anchor="middle" font-size="14" class="svg-mono" fill="#D5E89B">Delivery cost: ₹2,500 (X/Y)</text>
+
+      <line x1="722" y1="125" x2="844" y2="125" stroke="#D5E89B" stroke-width="2.2"/>
+      <polygon points="844,118 858,125 844,132" fill="#D5E89B"/>
+      <text x="786" y="110" text-anchor="middle" font-size="13" class="svg-mono" fill="#FAF8F4">DELIVERS</text>
+
+      <rect x="860" y="74" width="214" height="122" fill="#1E2B22" stroke="#D5E89B" stroke-width="1.8"/>
+      <text x="967" y="108" text-anchor="middle" font-size="13" class="svg-mono" fill="#D5E89B">OUTCOME</text>
+      <text x="967" y="144" text-anchor="middle" font-size="26" class="svg-serif" fill="#FAF8F4">Books Closed</text>
+      <text x="967" y="172" text-anchor="middle" font-size="13" fill="#B7B8AA">Fast · Reliable · Done</text>
+    </g>
+  </svg>
+  <div class="mobile-diagram" id="arMobile"></div>
+</div>
+<div class="ar-bar"><p class="ar-caption" id="arCaption">When you augment, you sit behind the incumbent fighting for a tiny tool budget.</p><span class="mono small accent" id="arBadge">AUGMENT · ~₹3K BUDGET</span></div></div></section>
+<section class="slide" data-title="Replace the work. Own the responsibility." data-chapter="Business" data-minutes="3"><div class="page"><p class="eyebrow">What changes when you sell the result</p><h2>Replace the work.<br><em class="accent">Own the responsibility.</em></h2><div class="responsibility"><article><p class="small muted">AUGMENT</p><h3>“Here’s your software.”</h3><p class="ownership-chain">Customer collects records, runs the tool, checks errors and closes the books.</p><p class="result-line">They still own the unfinished job.</p></article><article><p class="small accent">REPLACE</p><h3>“Your books are closed.”</h3><p class="ownership-chain">You collect records, run the system and review exceptions. <strong>The customer accepts the result.</strong></p><p class="result-line">You own quality, deadlines and recovery.</p></article></div><details class="reveal"><summary>Why wouldn’t the incumbent do this?</summary><p>They can. Hourly billing and existing workflows may slow them down. Your opening is a better operating model; your proof is reliable delivery and real unit economics.</p></details></div></section>
+<section class="slide" data-title="The customer buys the plate" data-chapter="Business" data-minutes="4"><div class="page"><p class="eyebrow">Back to dinner</p><h2>The customer buys <em class="accent">the plate.</em></h2><svg class="kitchen-svg" viewBox="0 0 1100 280" role="img" aria-labelledby="kitchenTitle"><title id="kitchenTitle">A curtain hides the farm and stove. The finished meal remains visible.</title><defs><clipPath id="curtainClip"><rect x="20" y="35" width="670" height="195"/></clipPath><pattern id="curtainFold" width="35" height="200" patternUnits="userSpaceOnUse"><path d="M0 0V200M8 0V200" stroke="#FFFFFF" stroke-opacity=".13"/></pattern></defs><text x="355" y="19" text-anchor="middle" font-size="17" class="svg-mono">HOW IT IS MADE</text><text x="910" y="19" text-anchor="middle" font-size="17" class="svg-mono">WHAT THEY BUY</text><path d="M130 130H920" stroke="#B5BAAE"/><use href="#icon-farm" x="110" y="68" width="120" height="120"/><use href="#icon-pot" x="460" y="68" width="120" height="120"/><text x="170" y="219" text-anchor="middle" font-size="23" class="svg-serif">The farm</text><text x="520" y="219" text-anchor="middle" font-size="23" class="svg-serif">The stove</text><circle cx="910" cy="135" r="90" fill="#E7EDE1"/><use href="#icon-plate" x="845" y="70" width="130" height="130" style="color:#0D6B4A"/><text x="910" y="263" text-anchor="middle" font-size="25" class="svg-serif">Dinner. On time.</text><g clip-path="url(#curtainClip)"><g id="curtain" class="curtain"><rect x="20" y="35" width="670" height="195" fill="#0D6B4A"/><rect x="20" y="35" width="670" height="195" fill="url(#curtainFold)"/><text x="355" y="131" text-anchor="middle" font-size="35" style="fill:#FAF8F4" class="svg-serif">Your kitchen. Your problem.</text><text x="355" y="164" text-anchor="middle" font-size="17" style="fill:#D5E89B">MODELS · PROMPTS · WORKFLOWS · PEOPLE</text></g></g><path d="M20 35H690" stroke="#141413" stroke-width="3"/></svg><div class="kitchen-foot"><p>Hide the complexity.<br>Make the promise visible.</p><button class="button primary" id="curtainToggle" aria-pressed="false">Peek behind the curtain</button></div><p class="caption spaced">The process matters to you. The customer pays for a result they can trust.</p></div></section>
+<section class="slide" data-title="Flip the offer" data-chapter="Business" data-minutes="7"><div class="page"><p class="eyebrow">Cohort 2 / propose it before you flip it</p><div class="flip-header"><h2>Don’t sell tools.<br><em class="accent">Sell results.</em></h2><button class="text-button" id="flipAll">Reveal all results</button></div><div class="flip-grid" id="flipGrid"></div><div class="row spaced"><p class="caption">Click a tile. Proposed offers inspired by this room, not claims about these businesses.</p><span class="mono small accent" id="flipCount">0 / 6</span></div></div></section>
+<section class="slide" data-title="Make the promise testable" data-chapter="Business" data-minutes="4"><div class="page"><p class="eyebrow">Your first offer</p><h2>Make the promise <em class="accent">testable.</em></h2><p class="offer-line">“For <em>Chennai manufacturers</em>,<br>we handle <em>daily order follow-ups</em><br>so <em>every delayed dispatch is flagged by 5 PM</em>.”</p><div class="offer-checks"><button aria-pressed="false">One buyer<small>Who has this problem weekly?</small></button><button aria-pressed="false">One finished job<small>What will they accept as “done”?</small></button><button aria-pressed="false">One paid pilot<small>Can you deliver it with margin?</small></button></div><p class="caption spaced">Start with a bounded promise. Measure delivery cost, exceptions and willingness to pay.</p></div></section>
+<section class="slide green" data-title="Keep the intent. Change the work." data-chapter="Takeaways" data-minutes="3"><div class="page"><p class="eyebrow">Take this with you</p><h2 class="mega">Keep the intent.<br><em>Change the work.</em></h2><div class="takeaways"><p><span>SELF</span>Cognitive bandwidth is free-flowing.<br>Aim two levels higher.</p><p><span>BUSINESS</span>Replace the unfinished job.<br>Sell the finished result.</p></div></div></section>
+<section class="slide hot-slide" data-title="Your business, on the board" data-chapter="Live hot-seat" data-minutes="30"><div class="page"><div class="row"><p class="eyebrow" style="margin-bottom:0">Live hot-seat / 30 minutes</p><span class="small muted">One operator. One builder. One next step.</span></div><h2 class="spaced">Your business, <em class="accent">on the board.</em></h2><div class="hot-top"><label class="hot-name"><span class="field-label">Volunteer / business</span><input id="hotName" data-hot="name" placeholder="Volunteer / business (e.g. Chennai order ops, CA firm…)" maxlength="90"></label><div class="hot-math"><label><span class="field-label">Current ₹X / mo</span><input id="hotX" data-hot="x" type="number" min="0" max="100000000" value="25000"></label><label><span class="field-label">Factor Y</span><input id="hotY" data-hot="y" class="factor" type="number" min="1" max="1000" value="10"></label></div></div><div class="hot-board"><div class="hot-column active"><button data-hot-step="0" aria-pressed="true">01 / Intent</button><p class="prompt">What does the buyer really want?</p><textarea data-hot="intent" aria-label="Customer intent" placeholder="I want…" maxlength="400"></textarea><input data-hot="buyer" aria-label="Paying customer" placeholder="The person who pays is…" maxlength="140"></div><div class="hot-column"><button data-hot-step="1" aria-pressed="false">02 / Replace</button><p class="prompt">What whole job will you take over?</p><textarea data-hot="replace" aria-label="Work to replace" placeholder="Today they have to…" maxlength="400"></textarea><input data-hot="review" aria-label="Who checks quality" placeholder="Quality is checked by…" maxlength="140"></div><div class="hot-column"><button data-hot-step="2" aria-pressed="false">03 / Result</button><p class="prompt">What can they accept as done?</p><textarea data-hot="result" aria-label="Finished result" placeholder="We deliver… by…" maxlength="400"></textarea><input data-hot="proof" aria-label="Proof of result" placeholder="We prove it with…" maxlength="140"></div></div><div class="hot-bottom"><div><span class="field-label">Modeled delivery / customer / month</span><output class="hot-cost" id="hotCost">₹2,500</output><span class="caption"> &nbsp;= X / Y · validate in the pilot</span></div><label><span class="field-label">The next 7 days</span><input class="hot-trial" data-hot="pilot" placeholder="One customer. One paid test. By when?" maxlength="180"></label></div><div class="hot-tools"><div class="row tiny-gap"><button class="button primary" id="saveSeat">Save seat</button><button class="button" id="newSeat">New seat</button><button class="button" id="exportSeats">Export notes</button><select id="seatSelect" aria-label="Load saved hot-seat"><option value="">Saved seats</option></select></div><span class="hot-status" id="hotStatus" role="status">Draft saved in this browser</span></div></div></section>
+</main>
+<dialog id="notes" aria-labelledby="notesTitle"><div class="dialog-head"><h2 id="notesTitle">Speaker notes</h2><button class="button" data-close="notes">Close · S</button></div><p class="notes-time" id="notesTime"></p><div class="notes-copy" id="notesCopy"></div><p class="caption spaced">Notes are visible on this screen. Close before sharing if needed.</p></dialog>
+<dialog id="overview" aria-labelledby="overviewTitle"><div class="dialog-head"><div><p class="eyebrow">60-minute talk + 30-minute hot-seat</p><h2 id="overviewTitle">The whole journey</h2></div><button class="button" data-close="overview">Close · O</button></div><div class="overview-grid" id="overviewGrid"></div></dialog>
+<footer class="chrome"><div class="progress" id="progress"></div><div class="chrome-left"><div class="version"><span>v3</span><a id="v2Link" href="v2.html" title="Compare with version 2">v2 ↗</a><a id="v1Link" href="v1.html" title="Compare with version 1">v1 ↗</a></div><span class="chapter" id="chapter">Opening</span></div><div class="chrome-right"><button id="notesButton" aria-label="Speaker notes, shortcut S" aria-expanded="false">Notes <kbd>S</kbd></button><button id="gridButton" aria-label="Slide grid, shortcut O">Grid <kbd>O</kbd></button><button id="fullButton" aria-label="Fullscreen, shortcut F">Full <kbd>F</kbd></button><span class="counter" id="counter">01 / 16</span><button class="nav" id="prev" aria-label="Previous slide">←</button><button class="nav" id="next" aria-label="Next slide">→</button></div></footer>
+<div id="toast" class="toast" role="status" hidden></div><div class="sr-only" id="slideAnnouncement" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:0;z-index:100;background:#FAF8F4;padding:40px">This interactive deck needs JavaScript enabled. No internet connection is required.</div></noscript>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const $$ = selector => Array.from(document.querySelectorAll(selector));
+const inr = number => (number < 0 ? '−' : '') + '₹' + Math.round(Math.abs(number)).toLocaleString('en-IN');
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const numberValue = (id, fallback, min=0, max=1e8) => {const n = Number($(id).value); return Number.isFinite(n) ? clamp(n,min,max) : fallback;};
+let storageAvailable = true;
+const memory = {};
+function read(key, fallback=null){try{const raw=localStorage.getItem('dhandha-v2:'+key);return raw===null?fallback:JSON.parse(raw);}catch{storageAvailable=false;return memory[key]??fallback;}}
+function write(key,value){memory[key]=value;try{localStorage.setItem('dhandha-v2:'+key,JSON.stringify(value));}catch{storageAvailable=false;}}
+let toastTimeout;
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').hidden=true,3500);}
+const notes = [
+`OPEN / 2 MIN\nGive your quick verbal intro right here — no bio slide needed. Frame the evening: two parts, AI for Self and AI for Business, built on one simple mental model that works whether you run a factory in Dhule or write code in Bengaluru.`,
+`THE LENS / 3 MIN\nBefore touching AI, establish how we see things here: every job in life or business is three steps — Intent, Work, Result.\nClick through each step (or press 1, 2, 3):\n1. Intent is human and barely changes across centuries.\n2. Work is the friction in the middle — the part AI collapses.\n3. Result is the only thing anyone actually values.`,
+`ONE LOOP, ANY ALTITUDE / 3 MIN\nShow that Intent → Work → Result can be abstracted to any level. Click “Zoom out one level” on “For yourself” (meal → healthy week → energy for life), then switch to “For a business” (one reply → ten calls → predictable revenue).\nA result at one level becomes work at the next.`,
+`PART ONE / 1 MIN\nPause. Now apply this lens to yourself first: what changes when the cognitive work in the middle collapses?`,
+`FOOD EVOLUTION / 6 MIN\nWalk through Hunt a deer → Market & Kitchen → Zomato. Keep pointing at the two locked anchors: Intent (“I need food”) and Result (“I eat”) NEVER move. Only the middle work collapses.\nAsk the room: “Did your hunger change? No. Did the process change? Completely.”`,
+`COGNITIVE BANDWIDTH / 8 MIN\nStart on Before · Bottlenecked. Most work in your week wasn’t blocked by money or desire — it was choked by your cognitive bandwidth (only so many mental hours to read tenders, write code, chase follow-ups).\nClick the pipe (or Now · Free-flow) to open the channel wide! Cognitive bandwidth is now free-flowing — so hit that higher mark. Toggle Traditional Operator vs Tech Builder so both halves of the room see themselves.`,
+`SELF AUDIT / 4 MIN\nStart the quiet minute. Ask everyone to write down one place where their own cognitive bandwidth is still the bottleneck this week.\nTake 2 answers and reframe each two levels higher on the Intent → Result ladder.`,
+`PART TWO / 1 MIN\nNow turn the exact same insight outward: every service business exists because the customer doesn’t have the cognitive bandwidth to do that work themselves.`,
+`THE MATH: X vs X/Y / 5 MIN\nKeep this dead simple. An accountant costs ₹X (say ₹25,000/mo) because the customer lacks the cognitive bandwidth to do the books.\nNow AI can do that work Y× cheaper (say 10× → ₹2,500/mo). That gap (₹22,500) is your business: price below X (e.g. ₹18,000), the customer saves money and gets faster output, and you keep a massive margin.`,
+`DON'T AUGMENT. REPLACE. / 6 MIN\nStart on Augment: show how selling an “AI Copilot” puts you BEHIND the incumbent, fighting for a tiny ₹3k tool budget while the incumbent keeps 88% of the money and resists shrinking their own team.\nClick the diagram (or toggle Replace): watch the middleman vanish. Customer pays less, changes zero habits — you own the relationship and the margin.`,
+`OWN THE RESPONSIBILITY / 3 MIN\nCompare “Here’s your software” vs “Your books are closed.” When something breaks, who gets the call? Owning the result means owning quality, deadlines, and recovery — that’s why customers happily pay you ₹18k instead of ₹3k.`,
+`THE KITCHEN CURTAIN / 4 MIN\nLoop straight back to the food analogy! Nobody cares which farm grew the vegetables or which stove cooked dinner — they pay for dinner on the plate.\nClick “Peek behind the curtain” and close it again: models, prompts, and workflows belong in your kitchen. The customer only cares about the plate.`,
+`FLIP THE OFFER / 7 MIN\nAsk the room how to rewrite each “tool” into a “result” BEFORE clicking each tile! Grounded in real Cohort 2 archetypes (Chennai order ops, café reels, Mirzapur solar, DIA dietitians, clinic front desk, hotel lost & found).`,
+`MAKE THE PROMISE TESTABLE / 4 MIN\nRead the promise aloud — zero AI jargon, pure result. Check off the 3 boxes: one buyer, one finished job, one paid pilot this week.`,
+`TAKEAWAYS / 3 MIN\nRecap the two halves cleanly: for yourself, cognitive bandwidth is free-flowing — aim higher. For your business, replace the unfinished job and sell the finished result.`,
+`LIVE HOT-SEAT / 30 MIN\nPull 2–3 volunteers (one traditional operator, one tech/SaaS builder). Fill in Intent, Replace, Result, X and Y live on screen, save each seat, and export the Markdown recap at the end.`
+];
+const slides=$$('.slide');let current=0;
+const starts=slides.map((_,i)=>slides.slice(0,i).reduce((sum,s)=>sum+Number(s.dataset.minutes),0));
+function minuteClock(min){const total=19*60+30+min;return `${Math.floor(total/60)%12||12}:${String(total%60).padStart(2,'0')} PM`;}
+function renderNotes(){const s=slides[current];$('notesTitle').textContent=s.dataset.title;$('notesTime').textContent=`${minuteClock(starts[current])} · ${s.dataset.minutes} MIN · ${starts[current]}–${starts[current]+Number(s.dataset.minutes)} MIN ELAPSED`;$('notesCopy').textContent=notes[current];}
+function go(index, updateHash=true){
+ const next=clamp(Math.floor(index),0,slides.length-1);if(slides[current]?.id==='deerSlide'&&slides[next]?.id!=='deerSlide'&&auditRunning)pauseAudit();current=next;
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.inert=i!==current;s.setAttribute('aria-hidden',String(i!==current));if(i===current)s.scrollTop=0;});
+ $('counter').textContent=`${String(current+1).padStart(2,'0')} / ${slides.length}`;$('chapter').textContent=slides[current].dataset.chapter;$('progress').style.width=((current+1)/slides.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===slides.length-1;
+ $('slideAnnouncement').textContent=`Slide ${current+1} of ${slides.length}: ${slides[current].dataset.title}`;
+ if(updateHash){try{history.replaceState(null,'','#slide-'+(current+1));}catch{}}
+ $$('#overviewGrid button').forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));renderNotes();requestAnimationFrame(fitActiveSlide);
+}
+function hashIndex(){const match=location.hash.match(/^#slide-(\d+)$/);return match?clamp(Number(match[1])-1,0,slides.length-1):0;}
+function toggleNotes(){if($('overview').open)return;if($('notes').open)$('notes').close();else{$('notes').show();$('notesButton').setAttribute('aria-expanded','true');}}
+$('notes').addEventListener('close',()=>$('notesButton').setAttribute('aria-expanded','false'));
+function toggleGrid(){if($('overview').open){$('overview').close();return;}if($('notes').open)$('notes').close();$('overview').showModal();}
+$('notesButton').addEventListener('click',toggleNotes);$('gridButton').addEventListener('click',toggleGrid);
+$$('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
+slides.forEach((slide,i)=>{const button=document.createElement('button');const title=document.createElement('strong');const meta=document.createElement('small');title.textContent=slide.dataset.title;meta.textContent=`${String(i+1).padStart(2,'0')} / ${slide.dataset.chapter.toUpperCase()} · ${slide.dataset.minutes} MIN`;button.append(meta,title);button.addEventListener('click',()=>{$('overview').close();go(i);$('gridButton').focus();});$('overviewGrid').append(button);});
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.goto))));
+$('prev').addEventListener('click',()=>go(current-1));$('next').addEventListener('click',()=>go(current+1));
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Use your browser’s fullscreen command.');}catch{toast('Fullscreen unavailable here. Open the deck in a regular browser window.');}}
+$('fullButton').addEventListener('click',fullscreen);
+document.addEventListener('fullscreenchange',()=>{$('fullButton').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen, shortcut F':'Fullscreen, shortcut F');});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){if($('notes').open)$('notes').close();return;}
+ if(event.ctrlKey||event.metaKey||event.altKey)return;
+ const target=event.target;if(target.isContentEditable||target.closest('input,textarea,select'))return;
+ const key=event.key.toLowerCase();
+ if($('overview').open){if(key==='o'){event.preventDefault();$('overview').close();}return;}
+ if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(event.key)){event.preventDefault();if(event.key==='Home')go(0);else if(event.key==='End')go(slides.length-1);else go(current+(['ArrowRight','PageDown'].includes(event.key)?1:-1));}
+ else if(key==='s'){event.preventDefault();toggleNotes();}else if(key==='o'){event.preventDefault();toggleGrid();}else if(key==='f'){event.preventDefault();fullscreen();}
+ else if(current===1&&['1','2','3'].includes(key)){setLens(Number(key)-1);}
+});
+window.addEventListener('hashchange',()=>go(hashIndex(),false));
+const inVersions=/\/versions\/[^/]+$/.test(location.pathname);
+$('v1Link').href=inVersions?'v1.html':'versions/v1.html';
+$('v2Link').href=inVersions?'v2.html':'versions/v2.html';
+// Editable intro and self-audit survive reloads; private storage can fail gracefully.
+$$('[data-save]').forEach(el=>{const saved=read(el.dataset.save);if(typeof saved==='string'){if(el.isContentEditable)el.textContent=saved;else el.value=saved;}el.addEventListener('input',()=>write(el.dataset.save,el.isContentEditable?el.textContent:el.value));if(el.isContentEditable)el.addEventListener('paste',event=>{event.preventDefault();const text=event.clipboardData.getData('text/plain');const selection=window.getSelection();if(!selection.rangeCount)return;const range=selection.getRangeAt(0);range.deleteContents();const node=document.createTextNode(text);range.insertNode(node);range.setStartAfter(node);range.collapse(true);selection.removeAllRanges();selection.addRange(range);el.dispatchEvent(new Event('input'));});});
+// Food: continuously interpolate node positions and the width of the work enclosure.
+const svgNS='http://www.w3.org/2000/svg';
+function svgEl(name,attrs){const el=document.createElementNS(svgNS,name);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));return el;}
+const foodStages=[
+ {positions:[295,422,550,678,805],visible:5,icons:['deer','deer','market','fire','pot'],labels:['Track','Hunt','Carry','Fire','Cook'],left:235,width:630,headline:'Find the deer.\nBecome the kitchen.',detail:'Track · hunt · carry · light a fire · cook'},
+ {positions:[410,550,690,690,690],visible:3,icons:['market','pot','fire'],labels:['Shop','Prep','Cook'],left:355,width:390,headline:'Someone found the food.\nYou still make dinner.',detail:'Market · prepare ingredients · cook'},
+ {positions:[550,550,550,550,550],visible:1,icons:['phone'],labels:['Order'],left:495,width:110,headline:'State the intent.\nThe meal comes to you.',detail:'Zomato · choose a meal · place the order'}
+];
+const foodGroups=Array.from({length:5},()=>{const group=svgEl('g',{class:'food-node'});const icon=svgEl('use',{x:-33,y:79,width:66,height:66});const label=svgEl('text',{x:0,y:167,'text-anchor':'middle','font-size':18});group.append(icon,label);$('foodNodes').append(group);return {group,icon,label};});
+function food(value,fromRange=false){const v=clamp(Number(value),0,2),a=Math.floor(v),b=Math.min(2,a+1),t=v-a,near=Math.round(v),stage=foodStages[near];if(!fromRange)$('foodRange').value=v;
+ $('foodFrame').setAttribute('x',foodStages[a].left+(foodStages[b].left-foodStages[a].left)*t);$('foodFrame').setAttribute('width',foodStages[a].width+(foodStages[b].width-foodStages[a].width)*t);
+ foodGroups.forEach(({group,icon,label},i)=>{const x=foodStages[a].positions[i]+(foodStages[b].positions[i]-foodStages[a].positions[i])*t;group.style.transform=`translateX(${x}px)`;const opacityA=i<foodStages[a].visible?1:0,opacityB=i<foodStages[b].visible?1:0;group.style.opacity=opacityA+(opacityB-opacityA)*t;icon.setAttribute('href','#icon-'+(stage.icons[i]||'phone'));label.textContent=stage.labels[i]||'';});
+ $('foodReading').textContent=stage.headline;$('foodReading').style.whiteSpace='pre-line';$('foodDetail').textContent=stage.detail;$$('[data-era]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.era)===near)));$('foodRange').setAttribute('aria-valuetext',['Hunt a deer','Market and kitchen','Zomato order'][near]);$('foodSvgDesc').textContent=`${stage.visible} work ${stage.visible===1?'step':'steps'} between the fixed intent, I need food, and result, I eat. ${stage.detail}.`;
+}
+$$('[data-era]').forEach(button=>button.addEventListener('click',()=>food(button.dataset.era)));$('foodRange').addEventListener('input',event=>food(event.target.value,true));food(0);
+// The Lens (Slide 2): Intent -> Work -> Result interactive focus.
+const lensReadouts=[
+ 'Intent barely changes across centuries. Everything else is negotiable.',
+ 'Work is just the friction in the middle — historically bottlenecked by hands, then cognitive bandwidth.',
+ 'Result is the only thing anyone pays for. Nobody gives bonus points for how hard the middle was.'
+];
+function setLens(idx){
+ const i=clamp(Number(idx),0,2);
+ $$('[data-lens]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.lens)===i)));
+ $('lensReadout').textContent=lensReadouts[i];
+ [0,1,2].forEach(n=>{
+  const el=$('lensDot'+n);
+  if(el){el.setAttribute('stroke',n===i?'#D5E89B':'#64987A');el.setAttribute('stroke-width',n===i?'2.4':'1.4');}
+ });
+}
+$$('[data-lens]').forEach(btn=>btn.addEventListener('click',()=>setLens(btn.dataset.lens)));setLens(0);
+// One loop, any altitude (Slide 3): fractal Intent -> Work -> Result across Self & Business.
+const modelTracks={
+ self:[['I need nutrition.','Source. Prepare. Cook.','A meal on my plate.'],['I want to eat well all week.','Plan meals. Arrange food.','A week of meals that fit.'],['I want energy for my life.','Eat well. Sleep. Move.','A routine I can sustain.']],
+ business:[['I need one buyer to reply.','Research lead. Draft email. Send.','One qualified reply.'],['I need ten calls this week.','Build list. Personalize. Follow up.','Ten booked buyer calls.'],['I need predictable revenue.','Outbound. Discovery. Close.','Steady monthly cashflow.']]
+};
+let modelTrack='self',modelLevel=0;
+function renderModel(){
+ const level=modelTracks[modelTrack][modelLevel];
+ ['modelIntent','modelWork','modelResult'].forEach((id,i)=>$(id).textContent=level[i]);
+ $('modelNext').textContent=modelLevel===2?'Back to level 1':'Zoom out one level';
+}
+$$('[data-track]').forEach(btn=>btn.addEventListener('click',()=>{modelTrack=btn.dataset.track;modelLevel=0;$$('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));renderModel();}));
+$('modelNext').addEventListener('click',()=>{modelLevel=(modelLevel+1)%3;renderModel();});
+renderModel();
+// Slide 6: Cognitive bandwidth bottleneck -> free-flow pipe.
+const flowCopy={
+ operator:{
+  intentSub:'Tenders · Pricing · Sales',
+  chokedResult:'Trickle',chokedSub:'1 bid / week',
+  openResult:'Free-flow',openSub:'10 qualified bids / week',
+  beforeTitle:'Your brain ran out of hours.',
+  beforeCopy:'Reading 80-page tenders, checking specs, building costing sheets — good deals stalled because you only had so much mental bandwidth in a day.',
+  afterTitle:'Hit that higher mark.',
+  afterCopy:'AI absorbs the reading, comparison and draft costing. Your brain moves up to deciding which contracts to win and closing relationships.',
+  chokedPills:['Read tenders','Check specs','Cost sheet','Follow-ups'],
+  openPills:['Tenders filtered','Specs checked','Costing ready','Bids drafted']
+ },
+ builder:{
+  intentSub:'Product · Bugs · Shipping',
+  chokedResult:'Trickle',chokedSub:'1 feature / sprint',
+  openResult:'Free-flow',openSub:'Full workflows shipped daily',
+  beforeTitle:'You were the compiler for everything.',
+  beforeCopy:'Boilerplate, debugging, writing tests, digging through docs — your best product ideas waited in a queue behind manual cognitive work.',
+  afterTitle:'Hit that higher mark.',
+  afterCopy:'Cognitive execution flows freely. Your job shifts from typing every line to defining sharp specs, architecture, and taste on the final product.',
+  chokedPills:['Boilerplate','Debug logs','Write tests','Read docs'],
+  openPills:['Spec → MVP','Tests passing','Bugs triaged','Ready to ship']
+ }
+};
+let flowRole='operator',flowState='choked';
+function renderFlow(){
+ const d=flowCopy[flowRole],open=flowState==='open';
+ const pipe=$('flowPipeShape');
+ pipe.setAttribute('d',open
+  ?'M210 52 C425 52 475 52 550 52 C625 52 675 52 890 52 L890 182 C675 182 625 182 550 182 C475 182 425 182 210 182 Z'
+  :'M210 52 C425 52 475 98 550 98 C625 98 675 52 890 52 L890 182 C675 182 625 136 550 136 C475 136 425 182 210 182 Z');
+ pipe.setAttribute('fill',open?'#E7EDE1':'#F4E9E4');
+ pipe.setAttribute('stroke',open?'#0D6B4A':'#A64F37');
+ $('flowMidLabel').textContent=open?'COGNITIVE BANDWIDTH (FREE-FLOWING)':'COGNITIVE BOTTLENECK (CHOKED)';
+ $('flowMidLabel').setAttribute('fill',open?'#0D6B4A':'#A64F37');
+ $('flowIntentSub').textContent=d.intentSub;
+ $('flowResultTitle').textContent=open?d.openResult:d.chokedResult;
+ $('flowResultSub').textContent=open?d.openSub:d.chokedSub;
+ $('flowBeforeTitle').textContent=d.beforeTitle;
+ $('flowBeforeCopy').textContent=d.beforeCopy;
+ $('flowAfterTitle').textContent=d.afterTitle;
+ $('flowAfterCopy').textContent=d.afterCopy;
+ $('flowColBefore').className='flow-col '+(open?'dim':'lit');
+ $('flowColAfter').className='flow-col '+(open?'lit':'dim');
+ $('flowHint').textContent=open?'CHANNEL OPEN · CLICK TO COMPARE WITH BEFORE':'CLICK DIAGRAM OR TOGGLE TO OPEN THE CHANNEL';
+ const g=$('flowPills');g.replaceChildren();
+ const pills=open?d.openPills:d.chokedPills;
+ pills.forEach((label,i)=>{
+  const x=open?252+i*156:222+(i%2)*102;
+  const y=open?(i%2===0?82:124):(i<2?82:122);
+  const w=open?138:94;
+  const rect=svgEl('rect',{x,y,width:w,height:30,rx:15,fill:open?'#0D6B4A':'#141413'});
+  const txt=svgEl('text',{x:x+w/2,y:y+19,'text-anchor':'middle','font-size':12,fill:'#FAF8F4',style:'fill:#FAF8F4'});
+  txt.textContent=label;
+  g.append(rect,txt);
+ });
+ if(!open){
+  const choke=svgEl('text',{x:550,y:121,'text-anchor':'middle','font-size':11,class:'svg-mono',fill:'#A64F37'});
+  choke.textContent='STUCK HERE';
+  g.append(choke);
+ }
+ $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===flowRole)));
+ $$('[data-flow]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flow===flowState)));
+ $('flowMobile').innerHTML=`<div class="m-card"><small>01 · Your Intent</small><strong>Big goals</strong><span class="small muted">${d.intentSub}</span></div><div class="m-arrow">↓</div><div class="m-card ${open?'accent-card':'warn-card'}"><small>${open?'02 · Free-flowing channel':'02 · Cognitive bottleneck (stuck)'}</small><strong>${open?'AI absorbs the middle':'Work piles up here'}</strong><div class="m-pills">${pills.map(p=>`<span class="m-pill">${p}</span>`).join('')}</div></div><div class="m-arrow">↓</div><div class="m-card accent-card"><small>03 · Results shipped</small><strong>${open?d.openResult:d.chokedResult}</strong><span class="small">${open?d.openSub:d.chokedSub}</span></div>`;
+}
+$$('[data-role]').forEach(b=>b.addEventListener('click',()=>{flowRole=b.dataset.role;renderFlow();}));
+$$('[data-flow]').forEach(b=>b.addEventListener('click',()=>{flowState=b.dataset.flow;renderFlow();}));
+$('flowCanvas').addEventListener('click',()=>{flowState=flowState==='choked'?'open':'choked';renderFlow();});
+renderFlow();
+// Timer uses elapsed wall time, so throttled background tabs do not drift.
+let auditRemaining=60000,auditDeadline=0,auditRunning=false,auditInterval;
+function paintAudit(){$('auditTime').textContent=`${Math.floor(Math.ceil(auditRemaining/1000)/60)}:${String(Math.ceil(auditRemaining/1000)%60).padStart(2,'0')}`;$('auditTimer').textContent=auditRunning?'Pause minute':auditRemaining===0?'Start again':auditRemaining<60000?'Continue minute':'Start a quiet minute';}
+function pauseAudit(){auditRemaining=Math.max(0,auditDeadline-Date.now());auditRunning=false;clearInterval(auditInterval);paintAudit();}
+$('auditTimer').addEventListener('click',()=>{if(auditRunning){pauseAudit();return;}if(!auditRemaining)auditRemaining=60000;auditDeadline=Date.now()+auditRemaining;auditRunning=true;paintAudit();auditInterval=setInterval(()=>{auditRemaining=Math.max(0,auditDeadline-Date.now());paintAudit();if(!auditRemaining){pauseAudit();toast('One minute. What is the higher intent?');}},200);});
+$('auditReset').addEventListener('click',()=>{clearInterval(auditInterval);auditRemaining=60000;auditRunning=false;paintAudit();});
+// Slide 10: Clickable Augment vs Replace visual diagram.
+let arMode='augment';
+function setAR(mode){
+ arMode=mode;
+ const rep=mode==='replace';
+ $('arAugmentGroup').style.opacity=rep?'0':'1';
+ $('arReplaceGroup').style.opacity=rep?'1':'0';
+ $('arCaption').textContent=rep
+  ?'When you replace, you cut out the middle layer — the customer pays less, it fits their existing workflow, and you own the client and the margin.'
+  :'When you augment, you sit behind the incumbent fighting for a tiny tool budget — and asking them to shrink themselves.';
+ $('arBadge').textContent=rep?'REPLACE · ₹18K REVENUE / ₹2.5K COST':'AUGMENT · ~₹3K TOOL BUDGET';
+ $$('[data-ar]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ar===mode)));
+ $('arMobile').innerHTML=rep
+  ?'<div class="m-card"><small>Paying Buyer</small><strong>Customer · Budget ₹25,000/mo</strong></div><div class="m-arrow">↓ pays ₹18,000/mo directly</div><div class="m-card accent-card"><small>You · AI-Native Firm</small><strong>Your AI Business</strong><span class="small">Delivery cost: ₹2,500/mo (X/Y)</span></div><div class="m-arrow">↓ delivers finished outcome</div><div class="m-card"><small>Outcome</small><strong>Books Closed · Fast &amp; Reliable</strong></div>'
+  :'<div class="m-card"><small>Paying Buyer</small><strong>Customer · Pays ₹25,000/mo</strong></div><div class="m-arrow">↓ owns relationship</div><div class="m-card warn-card"><small>Incumbent Firm</small><strong>CA / Agency / Staff</strong><span class="small">Keeps 85–90% of the budget</span></div><div class="m-arrow">↓ ₹3,000/mo tool budget</div><div class="m-card"><small>You (Bolt-on)</small><strong>“AI Copilot” SaaS</strong></div>';
+}
+$$('[data-ar]').forEach(b=>b.addEventListener('click',()=>setAR(b.dataset.ar)));
+$('arStage').addEventListener('click',()=>setAR(arMode==='augment'?'replace':'augment'));
+setAR('augment');
+let curtainOpen=false;$('curtainToggle').addEventListener('click',()=>{curtainOpen=!curtainOpen;$('curtain').classList.toggle('open',curtainOpen);$('curtainToggle').setAttribute('aria-pressed',String(curtainOpen));$('curtainToggle').textContent=curtainOpen?'Close the kitchen curtain':'Peek behind the curtain';});
+const offers=[
+ {who:'CHENNAI / ORDER OPS',tool:'An order-tracking dashboard',detail:'₹10k/mo idea · the buyer still chases updates',result:'Dispatch updates, handled daily',proof:'Every order checked; delays flagged by 5 PM.'},
+ {who:'CLIPUP / CAFÉ REELS',tool:'A video editing tool',detail:'The café still edits, approves and posts',result:'Eight approved reels, delivered',proof:'Ready to publish each month. Agree the brief first.'},
+ {who:'MIRZAPUR / SOLAR',tool:'A proposal generator',detail:'The operator still gathers and checks everything',result:'A site-ready proposal in 24 hours',proof:'After complete inputs, with engineer review.'},
+ {who:'DIA / DIETITIANS',tool:'A nutrition-plan drafting tool',detail:'₹10k/mo idea · the dietitian runs the workflow',result:'Reviewed plans & follow-ups, ready',proof:'Dietitian approves each plan; follow-ups queued.'},
+ {who:'CLINIC / FRONT DESK',tool:'Another patient-record login',detail:'₹1k/mo idea · staff still chase appointments',result:'Tomorrow’s appointments, confirmed',proof:'Reminders sent; replies and exceptions logged.'},
+ {who:'HOTELS / LOST & FOUND',tool:'A lost-property dashboard',detail:'₹3k/mo idea · the hotel still coordinates returns',result:'Guest returns, coordinated end to end',proof:'Items verified, guests contacted, dispatch tracked.'}
+];let flipped=Array(offers.length).fill(false);
+offers.forEach((offer,i)=>{const button=document.createElement('button');button.className='flip';button.dataset.flip=i;button.innerHTML='<span class="flip-label"><span></span><span class="flip-mode"></span></span><span class="flip-title"></span><span class="flip-detail"></span>';button.addEventListener('click',()=>{flipped[i]=!flipped[i];renderFlips();button.classList.remove('changed');void button.offsetWidth;button.classList.add('changed');});$('flipGrid').append(button);});
+function renderFlips(){$$('.flip').forEach((button,i)=>{const offer=offers[i],state=flipped[i];button.setAttribute('aria-pressed',String(state));button.querySelector('.flip-label span').textContent=offer.who;button.querySelector('.flip-mode').textContent=state?'RESULT ↶':'TOOL ↻';button.querySelector('.flip-title').textContent=state?offer.result:offer.tool;button.querySelector('.flip-detail').textContent=state?offer.proof:offer.detail;});const count=flipped.filter(Boolean).length;$('flipCount').textContent=`${count} / ${offers.length}`;$('flipAll').textContent=count===offers.length?'Reset all to tools':'Reveal all results';}
+$('flipAll').addEventListener('click',()=>{flipped.fill(!flipped.every(Boolean));renderFlips();});renderFlips();
+$$('.offer-checks button').forEach(button=>button.addEventListener('click',()=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'))));
+// The hot-seat is local-only. Text is always inserted as text, never evaluated as HTML.
+const hotFields=$$('[data-hot]');let savedSeats=read('seats',[]);if(!Array.isArray(savedSeats))savedSeats=[];savedSeats=savedSeats.filter(seat=>seat&&typeof seat==='object'&&typeof seat.id==='string'&&seat.data&&typeof seat.data==='object');let activeSeatId=read('active-seat-id',null);if(!savedSeats.some(seat=>seat.id===activeSeatId))activeSeatId=null;
+const blankSeat=()=>({name:'',x:'25000',y:'10',intent:'',buyer:'',replace:'',review:'',result:'',proof:'',pilot:''});
+function boardData(){return Object.fromEntries(hotFields.map(el=>[el.dataset.hot,el.value]));}
+function populateBoard(data){const defaults=blankSeat();hotFields.forEach(el=>{const value=data?.[el.dataset.hot];el.value=typeof value==='string'||typeof value==='number'?String(value):defaults[el.dataset.hot];});renderHot();}
+function renderHot(){const x=numberValue('hotX',25000,0,1e8),y=numberValue('hotY',10,1,1000);$('hotCost').textContent=inr(x/y);write('draft',boardData());$('hotStatus').textContent=storageAvailable?'Draft saved in this browser':'Storage unavailable · export before closing';}
+function renderSeats(){const select=$('seatSelect');select.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=savedSeats.length?`Saved seats (${savedSeats.length})`:'Saved seats';select.append(placeholder);savedSeats.forEach((seat,i)=>{const option=document.createElement('option');option.value=seat.id;option.textContent=seat.data.name||`Volunteer ${i+1}`;select.append(option);});select.value=activeSeatId||'';}
+function hasSeat(data){return ['name','intent','buyer','replace','review','result','proof','pilot'].some(key=>String(data[key]||'').trim());}
+function saveSeat(silent=false){const data=boardData();if(!hasSeat(data)){if(!silent)toast('Add a business or an idea before saving the seat.');return false;}const existing=savedSeats.find(seat=>seat.id===activeSeatId);if(existing)existing.data=data;else{activeSeatId='seat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);savedSeats.push({id:activeSeatId,data});}write('seats',savedSeats);write('active-seat-id',activeSeatId);renderSeats();if(!silent){$('hotStatus').textContent=storageAvailable?'Seat saved · ready for the next volunteer':'Seat held in memory · export before closing';toast('Seat saved.');}return true;}
+function setHotStep(index){$$('[data-hot-step]').forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.closest('.hot-column').classList.toggle('active',i===index);});}
+hotFields.forEach(el=>{el.addEventListener('input',renderHot);el.addEventListener('focus',()=>{const column=el.closest('.hot-column');if(column)setHotStep($$('.hot-column').indexOf(column));});});$$('[data-hot-step]').forEach(button=>button.addEventListener('click',()=>{setHotStep(Number(button.dataset.hotStep));button.closest('.hot-column').querySelector('textarea').focus();}));
+$('saveSeat').addEventListener('click',()=>saveSeat());$('newSeat').addEventListener('click',()=>{saveSeat(true);activeSeatId=null;write('active-seat-id',null);populateBoard(blankSeat());renderSeats();setHotStep(0);$('hotName').focus();$('hotStatus').textContent=storageAvailable?'New seat · previous work saved':'New seat · previous work held in memory';});
+$('seatSelect').addEventListener('change',event=>{const selected=event.target.value;if(!selected)return;saveSeat(true);const seat=savedSeats.find(item=>item.id===selected);if(seat){activeSeatId=seat.id;write('active-seat-id',activeSeatId);populateBoard(seat.data);renderSeats();setHotStep(0);}});
+$('exportSeats').addEventListener('click',()=>{const data=boardData(),seats=savedSeats.map(seat=>({...seat,data:{...seat.data}}));if(hasSeat(data)){const existing=seats.find(seat=>seat.id===activeSeatId);if(existing)existing.data=data;else seats.push({data});}if(!seats.length){toast('Add a hot-seat before exporting.');return;}const content='# Dhandha School · Cohort 2\n## Live hot-seat notes\n\n'+seats.map((seat,i)=>{const d=seat.data;const x=clamp(Number(d.x)||0,0,1e8),y=clamp(Number(d.y)||1,1,1000);return `### ${i+1}. ${d.name||'Volunteer'}\n\n- Customer: ${d.buyer||'To define'}\n- Intent: ${d.intent||'To define'}\n- Replace: ${d.replace||'To define'}\n- Quality owner: ${d.review||'To define'}\n- Result: ${d.result||'To define'}\n- Proof of acceptance: ${d.proof||'To define'}\n- Current monthly X: ${inr(x)}\n- Assumed reduction Y: ${y}×\n- Modeled monthly delivery cost X/Y: ${inr(x/y)} (validate in pilot)\n- Next seven days: ${d.pilot||'To define'}\n`;}).join('\n');const blob=new Blob([content],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='dhandha-cohort-2-hot-seats.md';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Hot-seat notes exported.');});
+populateBoard(read('draft',blankSeat()));renderSeats();
+// Keep the complete canvas visible if OS font metrics or screen-share chrome change.
+// Narrow phones use their deliberate scroll layout; presentation viewports never clip.
+function fitActiveSlide(){
+ const slide=slides[current],page=slide.querySelector('.page');
+ page.style.transform='';
+ if(window.innerWidth<=700)return;
+ const style=getComputedStyle(slide),height=slide.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom),width=slide.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+ const scale=Math.min(1,height/Math.max(1,page.scrollHeight),width/Math.max(1,page.scrollWidth));
+ if(scale<1)page.style.transform=`scale(${scale})`;
+}
+window.addEventListener('resize',()=>requestAnimationFrame(fitActiveSlide));
+if(typeof ResizeObserver!=='undefined'){const fitObserver=new ResizeObserver(()=>requestAnimationFrame(fitActiveSlide));slides.forEach(slide=>fitObserver.observe(slide.querySelector('.page')));}
+if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(fitActiveSlide));
+// Initial slide comes from a shareable URL hash, with all other slides inert.
+go(hashIndex());
+</script>
+</body>
+</html>
